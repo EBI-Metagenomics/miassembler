@@ -88,7 +88,9 @@ process SPADES {
     echo "" | gzip > ${prefix}.contigs.fa.gz
     echo "" | gzip > ${prefix}.transcripts.fa.gz
     echo "" | gzip > ${prefix}.gene_clusters.fa.gz
-    echo "" | gzip > ${prefix}.assembly.gfa.gz
+    echo "" | gzip > ${prefix}.assembly_graph_with_scaffolds.gfa.gz
+    echo "" | gzip > ${prefix}.assembly_graph.fastg.gz
+    touch params.txt
     touch ${prefix}.spades.log
     touch ${prefix}.warnings.log
     """
