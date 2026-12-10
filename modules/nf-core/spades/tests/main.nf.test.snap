@@ -31,7 +31,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.assembly.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
                 ]
             ],
             [
@@ -42,10 +42,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:20:09.306975",
+        "timestamp": "2026-12-10T11:00:08.510946",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - pe - hmm ": {
@@ -56,7 +56,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.scaffolds.fa.gz:md5,6263e4b88b3e0099ab0abb0bd034a581"
+                    "test.scaffolds.fa.gz:md5,ce077d5f3380690f8d9a5fe188f82128"
                 ]
             ],
             [
@@ -74,7 +74,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.assembly.gfa.gz:md5,6470b4fda12974c496fa2d2537e841d5"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,6470b4fda12974c496fa2d2537e841d5"
                 ]
             ],
             [
@@ -85,10 +85,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:24:21.857659",
+        "timestamp": "2026-12-10T11:04:46.779637",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - pe - pacbio ": {
@@ -123,7 +123,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.assembly.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
                 ]
             ],
             [
@@ -134,10 +134,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:18:49.884088",
+        "timestamp": "2026-12-10T10:59:49.536977",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - pe ": {
@@ -166,7 +166,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.assembly.gfa.gz:md5,873c2125e73becfe5b0941c96930c019"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,873c2125e73becfe5b0941c96930c019"
                 ]
             ],
             [
@@ -177,10 +177,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:17:29.540536",
+        "timestamp": "2026-12-10T10:56:05.06599",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - pe - nanopore - yml ": {
@@ -215,7 +215,7 @@
                         "id": "test",
                         "single_end": false
                     },
-                    "test.assembly.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,d37c66bca8485314492827ab333a5dcd"
                 ]
             ],
             [
@@ -226,10 +226,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:22:21.27514",
+        "timestamp": "2026-12-10T11:00:29.129901",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - se ": {
@@ -264,7 +264,7 @@
                         "id": "test",
                         "single_end": true
                     },
-                    "test.assembly.gfa.gz:md5,c9e229166546b9601cf32afeb1d80394"
+                    "test.assembly_graph_with_scaffolds.gfa.gz:md5,c9e229166546b9601cf32afeb1d80394"
                 ]
             ],
             [
@@ -275,10 +275,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-30T23:16:18.142153",
+        "timestamp": "2026-12-10T10:55:43.757979",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     },
     "sarscov2 - pe - stub ": {
@@ -326,7 +326,7 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test.assembly.gfa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "test.assembly_graph_with_scaffolds.gfa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "5": [
@@ -335,7 +335,7 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test.warnings.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.assembly_graph.fastg.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "6": [
@@ -344,10 +344,28 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test.spades.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "params.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "7": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.warnings.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "8": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.spades.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "9": [
                     [
                         "SPADES",
                         "spades",
@@ -361,6 +379,15 @@
                             "single_end": false
                         },
                         "test.contigs.fa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "fastg": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.assembly_graph.fastg.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "gene_clusters": [
@@ -378,7 +405,7 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "test.assembly.gfa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "test.assembly_graph_with_scaffolds.gfa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "log": [
@@ -388,6 +415,15 @@
                             "single_end": false
                         },
                         "test.spades.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "params": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "params.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "scaffolds": [
@@ -426,10 +462,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-30T23:24:47.084702",
+        "timestamp": "2026-12-10T11:04:57.54083",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.4"
         }
     }
 }
