@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 3.2.0
 
 ### Changed
+
 - Updated spades to v4.3.0
 - minor editions of pipeline to follow recent nf-core schema requirements
 
