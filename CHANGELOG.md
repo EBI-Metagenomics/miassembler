@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.2.0
+
+### Changed
+- Updated spades to v4.3.0
+- minor editions of pipeline to follow recent nf-core schema requirements
+
 ## v3.1.16 - 2026-09-17
 
 ### Fixed
