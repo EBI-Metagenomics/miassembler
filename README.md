@@ -80,10 +80,10 @@ Example:
 
 ```bash
 nextflow run ebi-metagenomics/miassembler \
-  -profile codon_slurm \
+  -profile docker \
   --assembler metaspades \
-  --reference_genome human.fasta \
-  --reference_genomes_folder references/
+  --reference_genomes_folder references/ \
+  --human_reference human \
   --outdir testing_results \
   --study_accession SRP002480 \
   --reads_accession SRR1631361
@@ -93,8 +93,9 @@ nextflow run ebi-metagenomics/miassembler \
 
 ```bash
 nextflow run ebi-metagenomics/miassembler \
-  -profile codon_slurm \
-  --samplesheet tests/samplesheet/test.csv
+  -profile docker \
+  --samplesheet tests/samplesheet/test.csv \
+  --outdir testing_results
 ```
 
 The samplesheet is a comma-separated file (.csv) with the following columns:
