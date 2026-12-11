@@ -47,13 +47,19 @@ workflow LONG_READS_ASSEMBLER {
 
     ch_versions = Channel.empty()
 
+    // Long reads are always assembled with flye. Set the assembler in the meta up front so that
+    // every output (fastqc included) shares the same meta keys, which the per-run MultiQC joins on.
+    def flye_input_reads = input_reads.map { meta, reads ->
+        [meta + ["assembler": "flye", "assembler_version": params.flye_version], reads]
+    }
+
     FASTQC_BEFORE (
-        input_reads
+        flye_input_reads
     )
     ch_versions = ch_versions.mix(FASTQC_BEFORE.out.versions)
 
     LONG_READS_QC (
-        input_reads
+        flye_input_reads
     )
     ch_versions = ch_versions.mix(LONG_READS_QC.out.versions)
 
