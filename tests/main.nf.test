@@ -309,7 +309,7 @@ nextflow_pipeline {
                 assert trace.succeeded().count{ task -> task.name.contains("MEDAKA") } == 0
                 assert trace.succeeded().count{ task -> task.name.contains("ONT_HQ") } == 1
 
-                assert trace.tasks().size() == 15
+                assert trace.tasks().size() == 16
             }
         }
     }
@@ -332,7 +332,7 @@ nextflow_pipeline {
 
                 assert trace.succeeded().count{ task -> task.name.contains("ONT_LQ") } == 4
 
-                assert trace.tasks().size() == 20
+                assert trace.tasks().size() == 21
             }
         }
     }
@@ -354,8 +354,8 @@ nextflow_pipeline {
                 assert success
 
                 assert trace.succeeded().count{ task -> task.name.contains("PACBIO_HIFI") } == 2
-                
-                assert trace.tasks().size() == 14
+
+                assert trace.tasks().size() == 15
             }
         }
     }
@@ -378,7 +378,7 @@ nextflow_pipeline {
                 assert success
 
                 assert trace.succeeded().count{ task -> task.name.contains("PACBIO_LQ") } == 4
-                
+
                 assert trace.tasks().size() == 19
             }
         }

@@ -386,10 +386,10 @@ workflow MIASSEMBLER {
         [meta.subMap("study_accession", "id", "assembler", "assembler_version", "study_folder", "study_reads_folder"), result_artifact]
     }
 
-    def run_multiqc_files = SHORT_READS_ASSEMBLER.out.fastqc_before_zip.map(meta_by_run)
-        .join(SHORT_READS_ASSEMBLER.out.fastqc_after_zip.map(meta_by_run))
-        .join(SHORT_READS_ASSEMBLER.out.assembly_coverage_samtools_idxstats.map(meta_by_run), remainder: true) // the assembly step could fail
-        .join(SHORT_READS_ASSEMBLER.out.quast_results.map(meta_by_run), remainder: true)                       // the assembly step could fail
+    def run_multiqc_files = fastqc_before_zip.map(meta_by_run)
+        .join(fastqc_after_zip.map(meta_by_run))
+        .join(assembly_coverage_samtools_idxstats.map(meta_by_run), remainder: true) // the assembly step could fail
+        .join(quast_results.map(meta_by_run), remainder: true)                       // the assembly step could fail
 
     // Filter out the non-assembled runs //
     def ch_multiqc_run_tools_files = run_multiqc_files.filter { _meta, _fastqc_before, _fastqc_after, assembly_coverage, quast ->
@@ -411,10 +411,11 @@ workflow MIASSEMBLER {
     /* End of execution reports */
     /****************************/
 
-    // TODO: we need to add LR end-of-run reports
+    // TODO: long reads have no QC gates yet, so they are not reported in qc_failed_runs.csv
 
-    // Short reads asssembled runs //
+    // Short and long reads assembled runs //
     SHORT_READS_ASSEMBLER.out.assembly_coverage_samtools_idxstats
+        .mix(LONG_READS_ASSEMBLER.out.assembly_coverage_samtools_idxstats)
         .map { meta, __ ->
             return "${meta.id},${meta.assembler},${meta.assembler_version}"
         }
