@@ -337,6 +337,32 @@ nextflow_pipeline {
         }
     }
 
+    test("Samplesheet LR ONT HQ - too few contigs after filtering") {
+
+        tag "samplesheet"
+        tag "LR"
+
+        when {
+            params {
+                samplesheet             = "${projectDir}/tests/samplesheet/test_long_reads_ont_hq.csv"
+                phix_reference          = null
+                // FILTER_CONTIGS removes all contigs, after the first contig count passes
+                final_contig_min_length = 1000000
+                outdir                  = "${outputDir}"
+            }
+        }
+
+        then {
+            with(workflow) {
+                assert success
+                assert path("${outputDir}/qc_failed_runs.csv").getText().readLines() == ["SRR000001,too_few_contigs"]
+                assert trace.succeeded().count{ task -> task.name.contains("FILTER_CONTIGS") } == 1
+                assert trace.tasks().every { task -> !task.name.contains("PUBLISH_CLEANED_CONTIGS") }
+                assert trace.tasks().every { task -> !task.name.contains("QUAST") }
+            }
+        }
+    }
+
     test("Samplesheet LR ONT LQ") {
 
         tag "samplesheet"
