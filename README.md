@@ -63,7 +63,7 @@ Reads QC options
 Assembly QC options
   --short_reads_min_contig_length         [integer] Minimum contig length filter for short reads. [default: 500]
   --short_reads_min_contig_length_metat   [integer] Minimum contig length filter for short reads metaT. [default: 200]
-  --short_reads_contig_threshold          [integer] Minimum number of contigs in human+phiX+host cleaned assembly. [default: 2]
+  --assembly_contig_threshold             [integer] Minimum number of contigs in the decontaminated assembly (short and long reads). [default: 2]
 
   --min_qcov                              [number]  Minimum query coverage threshold (0.0-1.0). Specifies the minimum fraction of the contig sequence that must align to the reference genome for the contig to be classifed as contamination. [default: 0.3]
   --min_pid                               [number]  Minimum percent identity threshold (0.0-1.0). Specifies the minimum sequence similarity between the contig and reference genome alignment required to classify the contig as contamination. [default: 0.4]
@@ -274,7 +274,7 @@ SRR6180434,short_reads_filter_ratio_threshold_exceeded
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `short_reads_filter_ratio_threshold_exceeded` | The maximum fraction of reads that are allowed to be filtered out. If exceeded, it flags excessive filtering. The default value is 0.1, meaning that if less than 10% of the reads are retained after filtering, the threshold is considered exceeded, and the run is not assembled. |
 | `short_reads_low_reads_count_threshold`       | The minimum number of reads required after filtering. If below, it flags a low read count, and the run is not assembled.                                                                                                                                                             |
-| `short_reads_contig_threshold`                | The minimum number of contigs allowed after human+phiX+host cleaning. If below it flags a low contig count and the cleaned assembly isn't generated.                                                                                                                                 |
+| `assembly_contig_threshold`                   | The minimum number of contigs allowed after decontamination, for both short- and long-read assemblies. If below it, the run is reported in `qc_failed_runs.csv` as `too_few_contigs` and the cleaned assembly isn't generated.                                                       |
 
 #### Assembled Runs
 

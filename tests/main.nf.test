@@ -66,7 +66,7 @@ nextflow_pipeline {
             params {
                 // Force the assembly
                 short_reads_filter_ratio_threshold   = 0.1
-                short_reads_contig_threshold         = 1
+                assembly_contig_threshold            = 1
 
                 study_accession                      = "SRP115494"
                 reads_accession                      = "SRR6180434"

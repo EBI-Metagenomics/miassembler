@@ -187,6 +187,7 @@ workflow LONG_READS_ASSEMBLER {
     assembly_coverage_samtools_idxstats  = LONG_READS_ASSEMBLY_COVERAGE.out.samtools_idxstats // tuple(meta)
     quast_results                        = QUAST.out.results                                  // tuple(meta)
     cleaned_contigs                      = PUBLISH_CLEANED_CONTIGS.out.contigs                // tuple(meta), path(assembly_fasta)
+    qc_failed_all                        = LONG_READS_ASSEMBLY_QC.out.qc_failed_assemblies    // tuple(meta), path(assembly_fasta)
     versions                             = ch_versions
 }
 

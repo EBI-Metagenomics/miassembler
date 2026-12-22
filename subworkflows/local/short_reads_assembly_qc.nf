@@ -89,15 +89,15 @@ workflow SHORT_READS_ASSEMBLY_QC {
 
     /***************************************************************************/
     /*  Cleaned assemblies that fail the following rule:                       */
-    /*  - Less than params.short_reads_contig_threshold (default is 2) contigs */
+    /*  - Less than params.assembly_contig_threshold (default is 2) contigs    */
     /***************************************************************************/
 
     cleaned_contigs.map { meta, assembly_fasta ->
         [meta , ["contigs_count": assembly_fasta.countFasta()], assembly_fasta]
     }
         .branch { _meta, meta2, _assembly_fasta ->
-            qc_failed: meta2.contigs_count < params.short_reads_contig_threshold
-            qc_passed: meta2.contigs_count >= params.short_reads_contig_threshold
+            qc_failed: meta2.contigs_count < params.assembly_contig_threshold
+            qc_passed: meta2.contigs_count >= params.assembly_contig_threshold
         }
         .set { qc_filtered_assemblies }
 
