@@ -13,15 +13,15 @@ process PROOVFRAME_FIX {
 
     output:
     // explicit name: the decompressed input is also a .fa file in the work dir
-    tuple val(meta), path("${prefix}.fa"), emit: out_fa
-    path "versions.yml"                  , emit: versions
+    tuple val(meta), path("${task.ext.prefix ?: meta.id}.fa"), emit: out_fa
+    path "versions.yml"                                      , emit: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     def args = task.ext.args ?: ''
-    prefix = task.ext.prefix ?: "${meta.id}"
+    def prefix = task.ext.prefix ?: "${meta.id}"
     def is_compressed = fa.getExtension() == "gz" ? true : false
     // decompress to a name that can't clash with the output (e.g. medaka writes ${meta.id}.fa.gz)
     def fasta_name = is_compressed ? "${prefix}.input.fa" : fa
@@ -46,7 +46,7 @@ process PROOVFRAME_FIX {
 
     stub:
     def args = task.ext.args ?: ''
-    prefix = task.ext.prefix ?: "${meta.id}"
+    def prefix = task.ext.prefix ?: "${meta.id}"
     """
     touch ${prefix}.fa
 
