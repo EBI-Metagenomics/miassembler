@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Long-read runs now publish `<run>_cleaned.contigs.fa.gz` (decontaminated contigs, frameshift-corrected for low-quality reads), matching the short-read output. `PUBLISH_CLEANED_CONTIGS` moved to a shared local module.
 - **Breaking:** renamed `short_reads_contig_threshold` to `assembly_contig_threshold`; it now applies to long-read assemblies too. Long-read assemblies with fewer contigs after decontamination are not frameshift-corrected or published, and are reported in `qc_failed_runs.csv` as `too_few_contigs`.
+- Added a final contig filtering step (`FILTER_CONTIGS`, `bin/filter_contigs.py`) for short- and long-read assemblies: trims terminal Ns, removes contigs shorter than `final_contig_min_length` (20 bp, metagenomic) / `final_contig_min_length_metat` (200 bp, metatranscriptomic) after trimming, and removes contigs with characters other than `acgtubdhkmnrsvwy` (case-insensitive). The filtered contigs are published, and used for the contig threshold, coverage and QUAST.
 - Fixed `-stub-run` for long reads: the FASTPLONG stub now writes a valid JSON summary, the MINIMAP2_ALIGN stub creates the filtered reads file the script produces, and the CALCULATE_ASSEMBLY_COVERAGE stub creates the declared `<id>_coverage.json`. Also regenerated the malformed `minimap2-align.diff` patch against upstream.
 
 ## 3.2.1
