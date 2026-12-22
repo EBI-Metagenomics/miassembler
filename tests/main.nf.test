@@ -314,6 +314,29 @@ nextflow_pipeline {
         }
     }
 
+    test("Samplesheet LR ONT HQ - too few contigs") {
+
+        tag "samplesheet"
+        tag "LR"
+
+        when {
+            params {
+                samplesheet               = "${projectDir}/tests/samplesheet/test_long_reads_ont_hq.csv"
+                phix_reference            = null
+                assembly_contig_threshold = 1000000
+                outdir                    = "${outputDir}"
+            }
+        }
+
+        then {
+            with(workflow) {
+                assert success
+                assert path("${outputDir}/qc_failed_runs.csv").getText().readLines() == ["SRR000001,too_few_contigs"]
+                assert trace.tasks().every { task -> !task.name.contains("PUBLISH_CLEANED_CONTIGS") }
+            }
+        }
+    }
+
     test("Samplesheet LR ONT LQ") {
 
         tag "samplesheet"
