@@ -17,6 +17,7 @@ include { PACBIO_HIFI                  } from '../subworkflows/local/pacbio_hifi
 include { LONG_READS_ASSEMBLY_QC       } from '../subworkflows/local/long_reads_assembly_qc'
 include { FRAMESHIFT_CORRECTION        } from '../subworkflows/local/frameshift_correction'
 include { LONG_READS_ASSEMBLY_COVERAGE } from '../subworkflows/local/long_reads_assembly_coverage'
+include { PUBLISH_CLEANED_CONTIGS      } from '../modules/local/publish_cleaned_contigs/main'
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     IMPORT NF-CORE MODULES/SUBWORKFLOWS
@@ -159,6 +160,11 @@ workflow LONG_READS_ASSEMBLER {
     final_contigs = FRAMESHIFT_CORRECTION.out.corrected_contigs.mix(
                         low_high_quality_contigs.hq)
 
+    // Publish the final (decontaminated, and frameshift-corrected for LQ) contigs
+    PUBLISH_CLEANED_CONTIGS(
+        final_contigs
+    )
+
     LONG_READS_ASSEMBLY_COVERAGE(
         final_contigs.join( reads_assembler_config ),
         LONG_READS_QC.out.fastp_json
@@ -180,6 +186,7 @@ workflow LONG_READS_ASSEMBLER {
     fastqc_after_zip                     = FASTQC_AFTER.out.zip                               // tuple(meta)
     assembly_coverage_samtools_idxstats  = LONG_READS_ASSEMBLY_COVERAGE.out.samtools_idxstats // tuple(meta)
     quast_results                        = QUAST.out.results                                  // tuple(meta)
+    cleaned_contigs                      = PUBLISH_CLEANED_CONTIGS.out.contigs                // tuple(meta), path(assembly_fasta)
     versions                             = ch_versions
 }
 

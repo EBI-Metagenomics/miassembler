@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added `assembled_runs.csv` for long-read assemblies.
 - Added per-run MultiQC report (MULTIQC_RUN) for long-read runs. The per-study report already included long reads.
+- Long-read runs now publish `<run>_cleaned.contigs.fa.gz` (decontaminated contigs, frameshift-corrected for low-quality reads), matching the short-read output. `PUBLISH_CLEANED_CONTIGS` moved to a shared local module.
 
 ## 3.2.0
 

@@ -2,20 +2,7 @@ include { DECONTAMINATE_CONTIGS as HUMAN_DECONTAMINATE_CONTIGS } from '../../sub
 include { DECONTAMINATE_CONTIGS as PHIX_DECONTAMINATE_CONTIGS  } from '../../subworkflows/ebi-metagenomics/decontaminate_contigs/main'
 include { DECONTAMINATE_CONTIGS as HOST_DECONTAMINATE_CONTIGS  } from '../../subworkflows/ebi-metagenomics/decontaminate_contigs/main'
 include { SEQKIT_SEQ                                           } from '../../modules/nf-core/seqkit/seq/main'
-
-process PUBLISH_CLEANED_CONTIGS {
-
-    input:
-    tuple val(meta), path(cleaned_contigs)
-
-    output:
-    tuple val(meta), path("${meta.id}_cleaned.contigs.fa.gz")
-
-    script:
-    """
-    cp ${cleaned_contigs} ${meta.id}_cleaned.contigs.fa.gz
-    """
-}
+include { PUBLISH_CLEANED_CONTIGS                              } from '../../modules/local/publish_cleaned_contigs/main'
 
 workflow SHORT_READS_ASSEMBLY_QC {
 
