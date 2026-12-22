@@ -94,16 +94,18 @@ workflow SHORT_READS_ASSEMBLY_QC {
     FILTER_CONTIGS(decontaminated_contigs)
     ch_versions = ch_versions.mix(FILTER_CONTIGS.out.versions)
 
-    cleaned_contigs = FILTER_CONTIGS.out.contigs
-
     /***************************************************************************/
     /*  Cleaned assemblies that fail the following rule:                       */
     /*  - Less than params.assembly_contig_threshold (default is 2) contigs    */
+    /*  The contig count is the "kept" value of the FILTER_CONTIGS stats.      */
     /***************************************************************************/
 
-    cleaned_contigs.map { meta, assembly_fasta ->
-        [meta , ["contigs_count": assembly_fasta.countFasta()], assembly_fasta]
-    }
+    FILTER_CONTIGS.out.contigs
+        .join(FILTER_CONTIGS.out.stats)
+        .map { meta, assembly_fasta, stats ->
+            def filter_stats = new groovy.json.JsonSlurper().parseText(stats.text)
+            [meta, ["contigs_count": filter_stats.kept], assembly_fasta]
+        }
         .branch { _meta, meta2, _assembly_fasta ->
             qc_failed: meta2.contigs_count < params.assembly_contig_threshold
             qc_passed: meta2.contigs_count >= params.assembly_contig_threshold

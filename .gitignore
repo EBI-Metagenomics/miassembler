@@ -14,3 +14,4 @@ results/
 assets/fetch_tool_credentials.json
 .nf-test.log
 .nf-test/
+.mi/

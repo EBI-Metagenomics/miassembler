@@ -167,7 +167,26 @@ workflow LONG_READS_ASSEMBLER {
     )
     ch_versions = ch_versions.mix(FILTER_CONTIGS.out.versions)
 
-    final_contigs = FILTER_CONTIGS.out.contigs
+    // Filtering can remove contigs, so check the contig count again ("kept" in the FILTER_CONTIGS stats)
+    FILTER_CONTIGS.out.contigs
+        .join(FILTER_CONTIGS.out.stats)
+        .map { meta, contigs, stats ->
+            def filter_stats = new groovy.json.JsonSlurper().parseText(stats.text)
+            [meta, ["contigs_count": filter_stats.kept], contigs]
+        }
+        .branch { _meta, meta2, _contigs ->
+            qc_failed: meta2.contigs_count < params.assembly_contig_threshold
+            qc_passed: meta2.contigs_count >= params.assembly_contig_threshold
+        }
+        .set { filtered_contigs }
+
+    def final_contigs = filtered_contigs.qc_passed.map { meta, _meta2, contigs ->
+        [meta, contigs]
+    }
+
+    def qc_failed_filtered_contigs = filtered_contigs.qc_failed.map { meta, _meta2, contigs ->
+        [meta + ["too_few_contigs": true], contigs]
+    }
 
     // Publish the final (decontaminated, frameshift-corrected for LQ, filtered) contigs
     PUBLISH_CLEANED_CONTIGS(
@@ -196,7 +215,7 @@ workflow LONG_READS_ASSEMBLER {
     assembly_coverage_samtools_idxstats  = LONG_READS_ASSEMBLY_COVERAGE.out.samtools_idxstats // tuple(meta)
     quast_results                        = QUAST.out.results                                  // tuple(meta)
     cleaned_contigs                      = PUBLISH_CLEANED_CONTIGS.out.contigs                // tuple(meta), path(assembly_fasta)
-    qc_failed_all                        = LONG_READS_ASSEMBLY_QC.out.qc_failed_assemblies    // tuple(meta), path(assembly_fasta)
+    qc_failed_all                        = LONG_READS_ASSEMBLY_QC.out.qc_failed_assemblies.mix(qc_failed_filtered_contigs) // tuple(meta), path(assembly_fasta)
     versions                             = ch_versions
 }
 

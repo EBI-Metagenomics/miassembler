@@ -1,0 +1,118 @@
+{
+    "filter_contigs - fasta.gz - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "library_strategy": "metagenomic"
+                        },
+                        "test_filtered.fa.gz:md5,9b5c44a061ce32047018a3b31bc78d99"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "library_strategy": "metagenomic"
+                        },
+                        "test_filtered_stats.json:md5,e9d87c5a28b472bb55809b25395c9e95"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,d50fa2cfd48c70bbdd2e873fd3a4e758"
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "test",
+                            "library_strategy": "metagenomic"
+                        },
+                        "test_filtered.fa.gz:md5,9b5c44a061ce32047018a3b31bc78d99"
+                    ]
+                ],
+                "stats": [
+                    [
+                        {
+                            "id": "test",
+                            "library_strategy": "metagenomic"
+                        },
+                        "test_filtered_stats.json:md5,e9d87c5a28b472bb55809b25395c9e95"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d50fa2cfd48c70bbdd2e873fd3a4e758"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T17:17:33.624768",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "filter_contigs - metatranscriptomic - fasta": {
+        "content": [
+            [
+                ">contig_5 IUPAC codes, 250 bp",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSW"
+            ],
+            [
+                [
+                    {
+                        "id": "test",
+                        "library_strategy": "metatranscriptomic"
+                    },
+                    "test_filtered_stats.json:md5,8e99edb9afdf4e92f4f53b94bf2e1591"
+                ]
+            ],
+            [
+                "versions.yml:md5,d50fa2cfd48c70bbdd2e873fd3a4e758"
+            ]
+        ],
+        "timestamp": "2026-12-22T16:53:12.219275",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "filter_contigs - metagenomic - fasta.gz": {
+        "content": [
+            [
+                ">contig_1 valid 70 bp, mixed case",
+                "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTacgtacgtacgtacgtacgt",
+                "acgtacgtac",
+                ">contig_2 terminal Ns",
+                "GATCGATCGATCGATCGATCGATCGATCGA",
+                ">contig_5 IUPAC codes, 250 bp",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVNACGTRYKMSWBDHVN",
+                "ACGTRYKMSW"
+            ],
+            [
+                [
+                    {
+                        "id": "test",
+                        "library_strategy": "metagenomic"
+                    },
+                    "test_filtered_stats.json:md5,6d556b61468f29b6a32c75cce80b66ba"
+                ]
+            ],
+            [
+                "versions.yml:md5,d50fa2cfd48c70bbdd2e873fd3a4e758"
+            ]
+        ],
+        "timestamp": "2026-12-22T16:53:07.8052",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
