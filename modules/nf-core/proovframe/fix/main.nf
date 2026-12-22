@@ -12,8 +12,9 @@ process PROOVFRAME_FIX {
     tuple val(meta2), path(tsv)
 
     output:
-    tuple val(meta), path("*.fa"), emit: out_fa
-    path "versions.yml"          , emit: versions
+    // explicit name: the decompressed input is also a .fa file in the work dir
+    tuple val(meta), path("${task.ext.prefix ?: meta.id}.fa"), emit: out_fa
+    path "versions.yml"                                      , emit: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -22,7 +23,9 @@ process PROOVFRAME_FIX {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     def is_compressed = fa.getExtension() == "gz" ? true : false
-    def fasta_name = is_compressed ? fa.getBaseName() : fa
+    // decompress to a name that can't clash with the output (e.g. medaka writes ${meta.id}.fa.gz)
+    def fasta_name = is_compressed ? "${prefix}.input.fa" : fa
+    if ("${fasta_name}" == "${prefix}.fa") error "Input and output names are the same, use \"task.ext.prefix\" to disambiguate!"
     """
     if [ "${is_compressed}" == "true" ]; then
         gzip -c -d ${fa} > ${fasta_name}

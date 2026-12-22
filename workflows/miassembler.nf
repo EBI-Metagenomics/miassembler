@@ -411,8 +411,6 @@ workflow MIASSEMBLER {
     /* End of execution reports */
     /****************************/
 
-    // TODO: long reads have no QC gates yet, so they are not reported in qc_failed_runs.csv
-
     // Short and long reads assembled runs //
     SHORT_READS_ASSEMBLER.out.assembly_coverage_samtools_idxstats
         .mix(LONG_READS_ASSEMBLER.out.assembly_coverage_samtools_idxstats)
@@ -421,9 +419,11 @@ workflow MIASSEMBLER {
         }
         .collectFile(name: "assembled_runs.csv", storeDir: "${params.outdir}", newLine: true, cache: false)
 
-    // Short reads and assembly QC failed //
+    // Short and long reads, reads and assembly QC failed //
 
-    def short_reads_qc_failed_entries = SHORT_READS_ASSEMBLER.out.qc_failed_all.map {
+    def qc_failed_entries = SHORT_READS_ASSEMBLER.out.qc_failed_all
+        .mix(LONG_READS_ASSEMBLER.out.qc_failed_all)
+        .map {
         meta, __ ->
         if (meta.low_reads_count) {
             return "${meta.id},low_reads_count"
@@ -437,5 +437,5 @@ workflow MIASSEMBLER {
         error("Unexpected. meta: ${meta}")
     }
 
-    short_reads_qc_failed_entries.collectFile(name: "qc_failed_runs.csv", storeDir: "${params.outdir}", newLine: true, cache: false)
+    qc_failed_entries.collectFile(name: "qc_failed_runs.csv", storeDir: "${params.outdir}", newLine: true, cache: false)
 }

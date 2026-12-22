@@ -57,7 +57,32 @@ workflow LONG_READS_ASSEMBLY_QC {
 
     ch_versions = ch_versions.mix(HOST_DECONTAMINATE_CONTIGS.out.versions)
 
+    /***************************************************************************/
+    /*  Cleaned assemblies that fail the following rule:                       */
+    /*  - Less than params.assembly_contig_threshold (default is 2) contigs    */
+    /***************************************************************************/
+
+    cleaned_contigs.map { meta, assembly_fasta ->
+        [meta, ["contigs_count": assembly_fasta.countFasta()], assembly_fasta]
+    }
+        .branch { _meta, meta2, _assembly_fasta ->
+            qc_failed: meta2.contigs_count < params.assembly_contig_threshold
+            qc_passed: meta2.contigs_count >= params.assembly_contig_threshold
+        }
+        .set { qc_filtered_assemblies }
+
+    passed_cleaned_contigs = qc_filtered_assemblies.qc_passed.map {
+        meta, _meta2, contigs ->
+        [meta, contigs]
+    }
+
+    qc_failed_assemblies = qc_filtered_assemblies.qc_failed.map {
+        meta, _meta2, contigs ->
+        [meta + ["too_few_contigs": true], contigs]
+    }
+
     emit:
-    contigs  = cleaned_contigs
-    versions = ch_versions
+    contigs              = passed_cleaned_contigs   // [ val(meta), path(assembly_fasta) ]
+    qc_failed_assemblies = qc_failed_assemblies     // [ val(meta), path(assembly_fasta) ]
+    versions             = ch_versions
 }

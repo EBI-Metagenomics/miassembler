@@ -32,7 +32,7 @@ process CALCULATE_ASSEMBLY_COVERAGE {
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
-    touch ${prefix}_coverage_data.json
+    touch ${prefix}_coverage.json
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

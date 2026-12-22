@@ -67,13 +67,16 @@ process MINIMAP2_ALIGN {
 
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
-    def output_file = bam_format ? "${prefix}.bam" : "${prefix}.paf"
+    // mirror the script outputs: filtered reads, sorted bam or paf
+    def output_file = !bam_format ? "touch ${prefix}.paf" :
+        fa_fq_format.matches('bam') ? "touch ${prefix}.bam" :
+        "echo '' | gzip > ${prefix}.${prefix2}.minimap.${fa_fq_format}.gz"
     def bam_index = bam_index_extension ? "touch ${prefix}.bam.${bam_index_extension}" : ""
     def bam_input = "${reads.extension}".matches('sam|bam|cram')
     def target = reference ?: (bam_input ? error("BAM input requires reference") : reads)
 
     """
-    touch $output_file
+    $output_file
     ${bam_index}
 
     cat <<-END_VERSIONS > versions.yml
