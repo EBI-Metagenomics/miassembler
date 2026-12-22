@@ -63,7 +63,9 @@ process FASTPLONG {
 
     $touch_reads
     $touch_fail
-    touch ${prefix}.fastplong.json
+    cat <<-END_JSON > ${prefix}.fastplong.json
+    {"summary": {"before_filtering": {"total_reads": 2000, "total_bases": 20000000, "q20_rate": 0.9}, "after_filtering": {"total_reads": 1900, "total_bases": 19000000, "q20_rate": 0.92}}}
+    END_JSON
     touch ${prefix}.fastplong.html
     touch ${prefix}.fastplong.log
 

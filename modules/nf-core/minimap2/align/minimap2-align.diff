@@ -20,7 +20,7 @@ Changes in 'minimap2/align/main.nf':
      tuple val(meta), path("*.paf")                       , optional: true, emit: paf
      tuple val(meta), path("*.bam")                       , optional: true, emit: bam
      tuple val(meta), path("*.bam.${bam_index_extension}"), optional: true, emit: index
-@@ -32,25 +35,30 @@
+@@ -32,14 +35,18 @@
      def args4 = task.ext.args4 ?: ''
      def prefix = task.ext.prefix ?: "${meta.id}"
      def bam_index = bam_index_extension ? "${prefix}.bam##idx##${prefix}.bam.${bam_index_extension} --write-index" : "${prefix}.bam"
@@ -34,30 +34,41 @@ Changes in 'minimap2/align/main.nf':
 +    def samtools_reset_fastq = bam_input ? "samtools reset --threads ${task.cpus-1} $args3 $reads | samtools ${fa_fq_format} --threads ${task.cpus-1} $args4 |" : ''
      def query = bam_input ? "-" : reads
      def target = reference ?: (bam_input ? error("BAM input requires reference") : reads)
-+    
+ 
 +    if(bam_real_output != "")
 +        bam_output = bam_real_output
- 
++
      """
      $samtools_reset_fastq \\
      minimap2 \\
-         $args \\
-         -t $task.cpus \\
-         $target \\
-         $query \\
-         $cigar_paf \\
+@@ -51,7 +58,6 @@
          $set_cigar_bam \\
          $bam_output
--
  
+-
      cat <<-END_VERSIONS > versions.yml
      "${task.process}":
-@@ -75,4 +83,4 @@
          minimap2: \$(minimap2 --version 2>&1)
-     END_VERSIONS
+@@ -61,13 +67,16 @@
+ 
+     stub:
+     def prefix = task.ext.prefix ?: "${meta.id}"
+-    def output_file = bam_format ? "${prefix}.bam" : "${prefix}.paf"
++    // mirror the script outputs: filtered reads, sorted bam or paf
++    def output_file = !bam_format ? "touch ${prefix}.paf" :
++        fa_fq_format.matches('bam') ? "touch ${prefix}.bam" :
++        "echo '' | gzip > ${prefix}.${prefix2}.minimap.${fa_fq_format}.gz"
+     def bam_index = bam_index_extension ? "touch ${prefix}.bam.${bam_index_extension}" : ""
+     def bam_input = "${reads.extension}".matches('sam|bam|cram')
+     def target = reference ?: (bam_input ? error("BAM input requires reference") : reads)
+ 
      """
--}
-+}
+-    touch $output_file
++    $output_file
+     ${bam_index}
+ 
+     cat <<-END_VERSIONS > versions.yml
+
 'modules/nf-core/minimap2/align/tests/tags.yml' is unchanged
 'modules/nf-core/minimap2/align/tests/main.nf.test' is unchanged
 'modules/nf-core/minimap2/align/tests/main.nf.test.snap' is unchanged
