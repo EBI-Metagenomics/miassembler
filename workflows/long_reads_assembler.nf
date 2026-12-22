@@ -18,6 +18,7 @@ include { LONG_READS_ASSEMBLY_QC       } from '../subworkflows/local/long_reads_
 include { FRAMESHIFT_CORRECTION        } from '../subworkflows/local/frameshift_correction'
 include { LONG_READS_ASSEMBLY_COVERAGE } from '../subworkflows/local/long_reads_assembly_coverage'
 include { PUBLISH_CLEANED_CONTIGS      } from '../modules/local/publish_cleaned_contigs/main'
+include { FILTER_CONTIGS               } from '../modules/local/filter_contigs/main'
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     IMPORT NF-CORE MODULES/SUBWORKFLOWS
@@ -157,10 +158,18 @@ workflow LONG_READS_ASSEMBLER {
     )
     ch_versions = ch_versions.mix(FRAMESHIFT_CORRECTION.out.versions)
 
-    final_contigs = FRAMESHIFT_CORRECTION.out.corrected_contigs.mix(
+    def corrected_contigs = FRAMESHIFT_CORRECTION.out.corrected_contigs.mix(
                         low_high_quality_contigs.hq)
 
-    // Publish the final (decontaminated, and frameshift-corrected for LQ) contigs
+    // Final contigs filtering: trim terminal Ns, drop short contigs and non-IUPAC sequences
+    FILTER_CONTIGS(
+        corrected_contigs
+    )
+    ch_versions = ch_versions.mix(FILTER_CONTIGS.out.versions)
+
+    final_contigs = FILTER_CONTIGS.out.contigs
+
+    // Publish the final (decontaminated, frameshift-corrected for LQ, filtered) contigs
     PUBLISH_CLEANED_CONTIGS(
         final_contigs
     )

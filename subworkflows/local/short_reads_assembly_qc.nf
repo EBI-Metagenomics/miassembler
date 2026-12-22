@@ -3,6 +3,7 @@ include { DECONTAMINATE_CONTIGS as PHIX_DECONTAMINATE_CONTIGS  } from '../../sub
 include { DECONTAMINATE_CONTIGS as HOST_DECONTAMINATE_CONTIGS  } from '../../subworkflows/ebi-metagenomics/decontaminate_contigs/main'
 include { SEQKIT_SEQ                                           } from '../../modules/nf-core/seqkit/seq/main'
 include { PUBLISH_CLEANED_CONTIGS                              } from '../../modules/local/publish_cleaned_contigs/main'
+include { FILTER_CONTIGS                                       } from '../../modules/local/filter_contigs/main'
 
 workflow SHORT_READS_ASSEMBLY_QC {
 
@@ -82,10 +83,18 @@ workflow SHORT_READS_ASSEMBLY_QC {
     HOST_DECONTAMINATE_CONTIGS(ch_decontamination_input)
     ch_versions = ch_versions.mix(HOST_DECONTAMINATE_CONTIGS.out.versions)
 
-    cleaned_contigs = subdivided_assemblies.skip_decontamination.mix(
+    decontaminated_contigs = subdivided_assemblies.skip_decontamination.mix(
         HOST_DECONTAMINATE_CONTIGS.out.cleaned_contigs
     )
 
+    /***************************************************************************/
+    /* Final contigs filtering: trim terminal Ns, drop short contigs           */
+    /* (final_contig_min_length / _metat) and non-IUPAC sequences              */
+    /***************************************************************************/
+    FILTER_CONTIGS(decontaminated_contigs)
+    ch_versions = ch_versions.mix(FILTER_CONTIGS.out.versions)
+
+    cleaned_contigs = FILTER_CONTIGS.out.contigs
 
     /***************************************************************************/
     /*  Cleaned assemblies that fail the following rule:                       */

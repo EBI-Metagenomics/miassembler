@@ -64,6 +64,8 @@ Assembly QC options
   --short_reads_min_contig_length         [integer] Minimum contig length filter for short reads. [default: 500]
   --short_reads_min_contig_length_metat   [integer] Minimum contig length filter for short reads metaT. [default: 200]
   --assembly_contig_threshold             [integer] Minimum number of contigs in the decontaminated assembly (short and long reads). [default: 2]
+  --final_contig_min_length               [integer] Minimum length of final contigs (after trimming terminal Ns) for metagenomic assemblies. [default: 20]
+  --final_contig_min_length_metat         [integer] Minimum length of final contigs (after trimming terminal Ns) for metatranscriptomic assemblies. [default: 200]
 
   --min_qcov                              [number]  Minimum query coverage threshold (0.0-1.0). Specifies the minimum fraction of the contig sequence that must align to the reference genome for the contig to be classifed as contamination. [default: 0.3]
   --min_pid                               [number]  Minimum percent identity threshold (0.0-1.0). Specifies the minimum sequence similarity between the contig and reference genome alignment required to classify the contig as contamination. [default: 0.4]
@@ -275,6 +277,8 @@ SRR6180434,short_reads_filter_ratio_threshold_exceeded
 | `short_reads_filter_ratio_threshold_exceeded` | The maximum fraction of reads that are allowed to be filtered out. If exceeded, it flags excessive filtering. The default value is 0.1, meaning that if less than 10% of the reads are retained after filtering, the threshold is considered exceeded, and the run is not assembled. |
 | `short_reads_low_reads_count_threshold`       | The minimum number of reads required after filtering. If below, it flags a low read count, and the run is not assembled.                                                                                                                                                             |
 | `assembly_contig_threshold`                   | The minimum number of contigs allowed after decontamination, for both short- and long-read assemblies. If below it, the run is reported in `qc_failed_runs.csv` as `too_few_contigs` and the cleaned assembly isn't generated.                                                       |
+| `final_contig_min_length`                     | Minimum length of the final contigs of metagenomic assemblies, measured after trimming terminal Ns. Final contigs (short and long reads) also have leading/trailing Ns trimmed and contigs with characters other than `acgtubdhkmnrsvwy` (case-insensitive) removed.                 |
+| `final_contig_min_length_metat`               | Same as `final_contig_min_length`, for metatranscriptomic assemblies.                                                                                                                                                                                                                |
 
 #### Assembled Runs
 

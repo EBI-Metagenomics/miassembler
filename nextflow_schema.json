@@ -226,6 +226,16 @@
                     "default": 2,
                     "description": "Minimum number of contigs in the decontaminated assembly (short and long reads)."
                 },
+                "final_contig_min_length": {
+                    "type": "integer",
+                    "default": 20,
+                    "description": "Minimum length of final contigs (after trimming terminal Ns) for metagenomic assemblies."
+                },
+                "final_contig_min_length_metat": {
+                    "type": "integer",
+                    "default": 200,
+                    "description": "Minimum length of final contigs (after trimming terminal Ns) for metatranscriptomic assemblies."
+                },
                 "min_qcov": {
                     "type": "number",
                     "description": "Minimum query coverage threshold (0.0-1.0). Specifies the minimum fraction of the contig sequence that must align to the reference genome for the contig to be classifed as contamination.",
